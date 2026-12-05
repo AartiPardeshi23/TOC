@@ -135,3 +135,37 @@ def test_llm_client_401_includes_actionable_guidance(monkeypatch: pytest.MonkeyP
     client = LLMClient(config)
     with pytest.raises(LLMClientError, match="no quotes or 'Bearer ' prefix"):
         client.generate_toc("sys", "user")
+
+
+def test_llm_client_falls_back_to_v1_when_root_returns_html(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen_urls: list[str] = []
+
+    def fake_handler(request: httpx.Request) -> httpx.Response:
+        seen_urls.append(str(request.url))
+        if request.url.path == "/chat/completions":
+            return httpx.Response(200, text="<!doctype html><html></html>", headers={"content-type": "text/html"})
+        if request.url.path == "/v1/chat/completions":
+            return httpx.Response(
+                200,
+                json={"choices": [{"message": {"content": '{"course_title":"OK","days":[]}'}}]},
+            )
+        return httpx.Response(404)
+
+    transport = httpx.MockTransport(fake_handler)
+    real_client = httpx.Client
+
+    def mock_client(*args, **kwargs) -> httpx.Client:
+        kwargs["transport"] = transport
+        return real_client(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "Client", mock_client)
+    monkeypatch.setenv("LLM_API_KEY", "test-key")
+    monkeypatch.setenv("LLM_BASE_URL", "https://apigw.nubeera.com")
+
+    config = AppConfig.from_env()
+    result = LLMClient(config).generate_toc("sys", "user")
+    assert '"course_title":"OK"' in result
+    assert seen_urls == [
+        "https://apigw.nubeera.com/chat/completions",
+        "https://apigw.nubeera.com/v1/chat/completions",
+    ]

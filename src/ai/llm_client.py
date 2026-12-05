@@ -18,6 +18,28 @@ RETRYABLE_STATUS_CODES = {408, 429, 500, 502, 503, 504}
 class LLMClientError(RuntimeError):
     """Raised when the AI gateway request fails permanently."""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        status_code: int | None = None,
+        try_v1_fallback: bool = False,
+    ) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.try_v1_fallback = try_v1_fallback
+
+
+def _candidate_endpoints(base_url: str) -> list[str]:
+    """Build candidate `/chat/completions` endpoints, adding `/v1` fallback if omitted."""
+    normalized = base_url.strip().rstrip("/")
+    if normalized.endswith("/chat/completions"):
+        return [normalized]
+    endpoints = [f"{normalized}/chat/completions"]
+    if not normalized.endswith("/v1"):
+        endpoints.append(f"{normalized}/v1/chat/completions")
+    return endpoints
+
 
 class LLMClient:
     """Client for OpenAI-compatible free LLM API gateways."""
@@ -33,9 +55,7 @@ class LLMClient:
                 "OPENAI_API_KEY) in environment variables or GitHub Secrets, or pass --mock for dry-run."
             )
 
-        endpoint = f"{self.config.llm_base_url}/chat/completions"
         headers = self._build_headers()
-
         payload: dict[str, Any] = {
             "model": self.config.llm_model,
             "messages": [
@@ -47,11 +67,31 @@ class LLMClient:
             "response_format": {"type": "json_object"},
         }
 
+        endpoints = _candidate_endpoints(self.config.llm_base_url)
+        last_error: LLMClientError | None = None
+        for idx, endpoint in enumerate(endpoints):
+            try:
+                return self._send_with_format_fallback(endpoint, headers, payload)
+            except LLMClientError as exc:
+                last_error = exc
+                if exc.try_v1_fallback and idx + 1 < len(endpoints):
+                    continue
+                raise
+
+        assert last_error is not None
+        raise last_error
+
+    def _send_with_format_fallback(
+        self,
+        endpoint: str,
+        headers: dict[str, str],
+        payload: dict[str, Any],
+    ) -> str:
         try:
             return self._post_with_retries(endpoint, headers, payload)
         except LLMClientError as exc:
             # Some free gateways/models reject response_format={"type": "json_object"}
-            if "400" in str(exc) or "response_format" in str(exc).lower():
+            if exc.status_code == 400 or "response_format" in str(exc).lower():
                 fallback_payload = dict(payload)
                 fallback_payload.pop("response_format", None)
                 return self._post_with_retries(endpoint, headers, fallback_payload)
@@ -89,17 +129,35 @@ class LLMClient:
 
                     if response.status_code == 401:
                         raise LLMClientError(
-                            f"Gateway HTTP 401: {response.text[:400]}. "
+                            f"Gateway HTTP 401 from {endpoint} (model: {self.config.llm_model}): "
+                            f"{response.text[:400]}. "
                             "Check that your LLM_API_KEY secret/env var is a valid raw API key "
-                            "(no quotes or 'Bearer ' prefix) matching LLM_BASE_URL, or use --mock / dry_run_mock=true."
+                            "(no quotes or 'Bearer ' prefix) matching LLM_BASE_URL, or use --mock / dry_run_mock=true.",
+                            status_code=401,
+                        )
+
+                    if response.status_code == 404:
+                        raise LLMClientError(
+                            f"Gateway HTTP 404 from {endpoint}: {response.text[:400]}",
+                            status_code=404,
+                            try_v1_fallback=True,
                         )
 
                     if response.status_code >= 400:
                         raise LLMClientError(
-                            f"Gateway HTTP {response.status_code}: {response.text[:400]}"
+                            f"Gateway HTTP {response.status_code} from {endpoint}: {response.text[:400]}",
+                            status_code=response.status_code,
                         )
 
-                    data = response.json()
+                    try:
+                        data = response.json()
+                    except ValueError as exc:
+                        raise LLMClientError(
+                            f"Gateway at {endpoint} returned non-JSON response ({response.headers.get('content-type', 'unknown')}): "
+                            f"{response.text[:200]}",
+                            try_v1_fallback=True,
+                        ) from exc
+
                     content = _extract_message_content(data)
                     if not content:
                         raise LLMClientError("Gateway returned empty message content.")

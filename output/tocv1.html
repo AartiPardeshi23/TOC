@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISO/IEC 27001:2022 Lead Implementer Workshop — Training Table of Contents</title>
+  <style>
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+
+  @top-right {
+    content: &#34;Training Syllabus &amp; Table of Contents&#34;;
+    font-family: &#34;Segoe UI&#34;, &#34;Inter&#34;, Arial, sans-serif;
+    font-size: 8pt;
+    color: #64748b;
+  }
+
+  @bottom-left {
+    content: &#34;Generated on 2026-12-05 05:06 UTC&#34;;
+    font-family: &#34;Segoe UI&#34;, &#34;Inter&#34;, Arial, sans-serif;
+    font-size: 8pt;
+    color: #64748b;
+  }
+
+  @bottom-right {
+    content: &#34;Page &#34; counter(page) &#34; of &#34; counter(pages);
+    font-family: &#34;Segoe UI&#34;, &#34;Inter&#34;, Arial, sans-serif;
+    font-size: 8pt;
+    color: #64748b;
+  }
+}
+
+@page :first {
+  @top-right {
+    content: normal;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: &#34;Segoe UI&#34;, &#34;Inter&#34;, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  color: #1e293b;
+  background-color: #f8fafc;
+  line-height: 1.55;
+  font-size: 10.5pt;
+}
+
+.document-shell {
+  max-width: 920px;
+  margin: 28px auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 36px 40px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.hero {
+  border-left: 5px solid #1d4ed8;
+  padding: 6px 0 6px 18px;
+  margin-bottom: 24px;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  margin: 0 0 6px 0;
+  font-size: 21pt;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.hero .subtitle {
+  margin: 0;
+  font-size: 11.5pt;
+  color: #475569;
+}
+
+.meta-grid {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 8px;
+  margin: 0 -8px 22px -8px;
+}
+
+.meta-row {
+  display: table-row;
+}
+
+.meta-card {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 13px;
+}
+
+.meta-label {
+  display: block;
+  font-size: 7.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 3px;
+}
+
+.meta-value {
+  font-size: 9.8pt;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.section {
+  margin-bottom: 22px;
+}
+
+.section-title {
+  font-size: 13pt;
+  font-weight: 700;
+  color: #0f172a;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 5px;
+  margin: 0 0 12px 0;
+}
+
+.summary-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.objectives-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.objectives-list li {
+  margin-bottom: 5px;
+}
+
+.stats-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  font-size: 9.5pt;
+}
+
+.stats-bar span {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+.stats-bar strong {
+  color: #93c5fd;
+}
+
+.day-block {
+  margin-bottom: 24px;
+}
+
+.day-header {
+  background: #1e3a8a;
+  color: #ffffff;
+  padding: 10px 15px;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.day-header h3 {
+  margin: 0;
+  font-size: 12pt;
+}
+
+.day-meta {
+  font-size: 9pt;
+  color: #dbeafe;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  font-size: 9.2pt;
+  border: 1px solid #cbd5e1;
+}
+
+.schedule-table th {
+  background: #eff6ff;
+  color: #1e3a8a;
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid #cbd5e1;
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.schedule-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.schedule-table tr.break-row td {
+  background: #f8fafc;
+  color: #64748b;
+  font-style: italic;
+}
+
+.module-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.module-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.module-title {
+  margin: 0;
+  font-size: 11pt;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.module-code {
+  color: #1d4ed8;
+  margin-right: 6px;
+}
+
+.module-badges {
+  white-space: nowrap;
+  font-size: 8.3pt;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.badge-format {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.badge-time {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.module-summary {
+  margin: 0 0 9px 0;
+  color: #475569;
+  font-size: 9.6pt;
+}
+
+.topics-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.topics-list &gt; li {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.subtopics-list {
+  margin: 3px 0 0 0;
+  padding-left: 18px;
+  font-weight: 400;
+  color: #475569;
+  font-size: 9.3pt;
+}
+
+.subtopics-list li {
+  margin-bottom: 2px;
+}
+
+.footer-note {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 8.5pt;
+  color: #64748b;
+  text-align: center;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .document-shell {
+    max-width: none;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <main class="document-shell">
+    <header class="hero">
+      <span class="hero-badge">Training Table of Contents</span>
+      <h1>ISO/IEC 27001:2022 Lead Implementer Workshop</h1>
+      
+      <p class="subtitle">Mastering the Implementation and Management of an Information Security Management System (ISMS)</p>
+      
+    </header>
+
+    <section class="meta-grid" aria-label="Training Metadata">
+      <div class="meta-row">
+        <div class="meta-card">
+          <span class="meta-label">Duration</span>
+          <span class="meta-value">3 Days (6 hours/day)</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Training Date(s)</span>
+          <span class="meta-value">2026-12-15 to 2026-12-17</span>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-card">
+          <span class="meta-label">Target Audience (For Whom)</span>
+          <span class="meta-value">IT Security Managers, Compliance Leads</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Standard / Framework</span>
+          <span class="meta-value">ISO/IEC 27001:2022</span>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-card">
+          <span class="meta-label">Skill Level &amp; Delivery Mode</span>
+          <span class="meta-value">Intermediate &bull; Instructor-Led Live Workshop</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Prerequisites</span>
+          <span class="meta-value">Basic IT governance familiarity</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <span><strong>Total Days:</strong> 3</span>
+      <span><strong>Total Modules:</strong> 12</span>
+      <span><strong>Instructional Time:</strong> 18h</span>
+    </div>
+
+    <section class="section">
+      <h2 class="section-title">Executive Summary</h2>
+      <div class="summary-box">
+        <p style="margin: 0;">This intensive 3-day workshop equips IT Security Managers and Compliance Leads with the practical skills required to implement, maintain, and manage an Information Security Management System (ISMS) aligned with ISO/IEC 27001:2022. Participants will navigate Clauses 4 through 10, explore the updated 2022 Annex A control categories, and practice risk treatment methodologies. The course culminates in an interactive tabletop exercise on Day 3 to test real-world readiness and audit preparedness.</p>
+      </div>
+    </section>
+
+    
+    <section class="section">
+      <h2 class="section-title">Learning Objectives</h2>
+      <ul class="objectives-list">
+        
+        <li>Interpret and apply the core requirements of ISO/IEC 27001:2022 Clauses 4 through 10.</li>
+        
+        <li>Define organizational context, scope, and leadership commitments for an effective ISMS.</li>
+        
+        <li>Conduct comprehensive information security risk assessments and formulate risk treatment plans.</li>
+        
+        <li>Map and implement updated Annex A controls across Organizational, People, Physical, and Technological themes.</li>
+        
+        <li>Establish key performance indicators, internal audit programs, and management review processes.</li>
+        
+        <li>Execute a simulated ISMS breach response and audit defense during a practical tabletop exercise.</li>
+        
+      </ul>
+    </section>
+    
+
+    <section class="section">
+      <h2 class="section-title">Detailed Table of Contents &amp; Schedule</h2>
+
+      
+      
+      <div class="day-block">
+        <div class="day-header">
+          <h3>Day 1: ISMS Foundation, Context, Leadership &amp; Planning (Clauses 4-7)</h3>
+          <span class="day-meta">
+            2026-12-15 &bull; 
+            6h (4 modules)
+          </span>
+        </div>
+
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th style="width: 19%;">Time</th>
+              <th style="width: 12%;">Code</th>
+              <th style="width: 47%;">Session</th>
+              <th style="width: 12%;">Duration</th>
+              <th style="width: 10%;">Format</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td>9:00 AM – 10:30 AM</td>
+              <td>M1.1</td>
+              <td>Organizational Context &amp; Scope Definition (Clause 4)</td>
+              <td>1h 30m</td>
+              <td>Lecture</td>
+            </tr>
+            
+            <tr class="break-row">
+              <td>10:30 AM – 10:45 AM</td>
+              <td>—</td>
+              <td>Morning Tea / Coffee Break</td>
+              <td>15m</td>
+              <td>Break</td>
+            </tr>
+            
+            <tr class="">
+              <td>10:45 AM – 12:15 PM</td>
+              <td>M1.2</td>
+              <td>Leadership Commitment &amp; Security Governance (Clause 5)</td>
+              <td>1h 30m</td>
+              <td>Workshop</td>
+            </tr>
+            
+            <tr class="break-row">
+              <td>12:15 PM – 1:00 PM</td>
+              <td>—</td>
+              <td>Lunch Break</td>
+              <td>45m</td>
+              <td>Break</td>
+            </tr>
+            
+            <tr class="">
+              <td>1:00 PM – 2:30 PM</td>
+              <td>M1.3</td>
+              <td>Risk Assessment &amp; Risk Treatment Framework (Clause 6)</td>
+              <td>1h 30m</td>
+              <td>Workshop</td>
+            </tr>
+            
+            <tr class="">
+              <td>2:30 PM – 4:00 PM</td>
+              <td>M1.4</td>
+              <td>Support, Competence &amp; Resource Allocation (Clause 7)</td>
+              <td>1h 30m</td>
+              <td>Discussion</td>
+            </tr>
+            
+          </tbody>
+        </table>
+
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M1.1</span>Organizational Context &amp; Scope Definition (Clause 4)
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Lecture</span>
+              <span class="badge badge-time">90 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Understand internal and external issues, interested parties, and how to define the boundaries of the ISMS.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              Context of the Organization
+              
+              <ul class="subtopics-list">
+                
+                <li>Understanding internal/external issues (Clause 4.1)</li>
+                
+                <li>Identifying interested party requirements (Clause 4.2)</li>
+                
+                <li>Establishing the ISMS boundary and applicability (Clause 4.3)</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M1.2</span>Leadership Commitment &amp; Security Governance (Clause 5)
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Workshop</span>
+              <span class="badge badge-time">90 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Analyze management responsibilities, policy creation, and role allocations within an ISMS governance framework.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              Leadership &amp; Policy Framework
+              
+              <ul class="subtopics-list">
+                
+                <li>Top management commitment and accountability (Clause 5.1)</li>
+                
+                <li>Drafting an enterprise Information Security Policy (Clause 5.2)</li>
+                
+                <li>Assigning organizational roles, responsibilities, and authorities (Clause 5.3)</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M1.3</span>Risk Assessment &amp; Risk Treatment Framework (Clause 6)
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Workshop</span>
+              <span class="badge badge-time">90 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Deep dive into risk identification, evaluation, risk treatment planning, and Statement of Applicability (SoA) creation.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              ISMS Planning &amp; Risk Management
+              
+              <ul class="subtopics-list">
+                
+                <li>Information security risk assessment methodology (Clause 6.1.2)</li>
+                
+                <li>Formulating risk treatment plans and control selection (Clause 6.1.3)</li>
+                
+                <li>Constructing the Statement of Applicability (SoA)</li>
+                
+                <li>Establishing information security objectives (Clause 6.2)</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M1.4</span>Support, Competence &amp; Resource Allocation (Clause 7)
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Discussion</span>
+              <span class="badge badge-time">90 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Explore support mechanisms including resource allocation, security awareness programs, and documented information control.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              ISMS Support Mechanisms
+              
+              <ul class="subtopics-list">
+                
+                <li>Determining required competence and awareness programs (Clause 7.2 &amp; 7.3)</li>
+                
+                <li>Internal and external communication channels (Clause 7.4)</li>
+                
+                <li>Managing and controlling documented information (Clause 7.5)</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+      </div>
+      
+      
+      <div class="day-block">
+        <div class="day-header">
+          <h3>Day 2: ISMS Operation, Annex A Controls &amp; Performance Evaluation (Clauses 8-10 &amp; Annex A)</h3>
+          <span class="day-meta">
+            2026-12-16 &bull; 
+            6h (4 modules)
+          </span>
+        </div>
+
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th style="width: 19%;">Time</th>
+              <th style="width: 12%;">Code</th>
+              <th style="width: 47%;">Session</th>
+              <th style="width: 12%;">Duration</th>
+              <th style="width: 10%;">Format</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td>9:00 AM – 10:30 AM</td>
+              <td>M2.1</td>
+              <td>Operational Control &amp; Process Execution (Clause 8)</td>
+              <td>1h 30m</td>
+              <td>Lecture</td>
+            </tr>
+            
+            <tr class="break-row">
+              <td>10:30 AM – 10:45 AM</td>
+              <td>—</td>
+              <td>Morning Tea / Coffee Break</td>
+              <td>15m</td>
+              <td>Break</td>
+            </tr>
+            
+            <tr class="">
+              <td>10:45 AM – 12:15 PM</td>
+              <td>M2.2</td>
+              <td>Annex A Controls: Organizational &amp; People Controls</td>
+              <td>1h 30m</td>
+              <td>Workshop</td>
+            </tr>
+            
+            <tr class="break-row">
+              <td>12:15 PM – 1:00 PM</td>
+              <td>—</td>
+              <td>Lunch Break</td>
+              <td>45m</td>
+              <td>Break</td>
+            </tr>
+            
+            <tr class="">
+              <td>1:00 PM – 2:30 PM</td>
+              <td>M2.3</td>
+              <td>Annex A Controls: Physical &amp; Technological Controls</td>
+              <td>1h 30m</td>
+              <td>Workshop</td>
+            </tr>
+            
+            <tr class="">
+              <td>2:30 PM – 4:00 PM</td>
+              <td>M2.4</td>
+              <td>Performance Evaluation &amp; Continuous Improvement (Clauses 9 &amp; 10)</td>
+              <td>1h 30m</td>
+              <td>Lecture</td>
+            </tr>
+            
+          </tbody>
+        </table>
+
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M2.1</span>Operational Control &amp; Process Execution (Clause 8)
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Lecture</span>
+              <span class="badge badge-time">90 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Detailing how to plan, implement, and control operational processes to satisfy information security requirements.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              Operational Implementation
+              
+              <ul class="subtopics-list">
+                
+                <li>Operational planning and control execution (Clause 8.1)</li>
+                
+                <li>Performing risk assessments in operational workflows (Clause 8.2)</li>
+                
+                <li>Executing risk treatment plans (Clause 8.3)</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M2.2</span>Annex A Controls: Organizational &amp; People Controls
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Workshop</span>
+              <span class="badge badge-time">90 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Review updated 2022 Annex A controls focused on organizational governance and human resource security.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              Organizational &amp; Human Security Controls
+              
+              <ul class="subtopics-list">
+                
+                <li>Organizational controls (A.5.1 to A.5.37: Threat intelligence, identity management, compliance)</li>
+                
+                <li>People controls (A.6.1 to A.6.8: Screening, terms of employment, remote working)</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M2.3</span>Annex A Controls: Physical &amp; Technological Controls
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Workshop</span>
+              <span class="badge badge-time">90 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Examine physical perimeter protection and key technical control categories including cryptography, logging, and data masking.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              Physical &amp; Technical Safeguards
+              
+              <ul class="subtopics-list">
+                
+                <li>Physical controls (A.7.1 to A.7.14: Security perimeters, equipment protection)</li>
+                
+                <li>Technological controls (A.8.1 to A.8.34: Access control, data leakage prevention, secure coding)</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M2.4</span>Performance Evaluation &amp; Continuous Improvement (Clauses 9 &amp; 10)
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Lecture</span>
+              <span class="badge badge-time">90 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Implement metrics, internal audits, management reviews, and corrective action workflows.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              Monitoring, Measurement &amp; Improvement
+              
+              <ul class="subtopics-list">
+                
+                <li>Monitoring, measurement, analysis, and evaluation (Clause 9.1)</li>
+                
+                <li>Internal audit program setup and execution (Clause 9.2)</li>
+                
+                <li>Management review inputs and outputs (Clause 9.3)</li>
+                
+                <li>Nonconformity management and continual improvement (Clauses 10.1 &amp; 10.2)</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+      </div>
+      
+      
+      <div class="day-block">
+        <div class="day-header">
+          <h3>Day 3: Certification Readiness &amp; Capstone Simulation</h3>
+          <span class="day-meta">
+            2026-12-17 &bull; 
+            6h (4 modules)
+          </span>
+        </div>
+
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th style="width: 19%;">Time</th>
+              <th style="width: 12%;">Code</th>
+              <th style="width: 47%;">Session</th>
+              <th style="width: 12%;">Duration</th>
+              <th style="width: 10%;">Format</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr class="">
+              <td>9:00 AM – 10:30 AM</td>
+              <td>M3.1</td>
+              <td>Certification Audit Preparation (Stage 1 &amp; Stage 2)</td>
+              <td>1h 30m</td>
+              <td>Lecture</td>
+            </tr>
+            
+            <tr class="break-row">
+              <td>10:30 AM – 10:45 AM</td>
+              <td>—</td>
+              <td>Morning Tea / Coffee Break</td>
+              <td>15m</td>
+              <td>Break</td>
+            </tr>
+            
+            <tr class="">
+              <td>10:45 AM – 12:15 PM</td>
+              <td>M3.2</td>
+              <td>Incident Handling &amp; Business Continuity Alignment</td>
+              <td>1h 30m</td>
+              <td>Case Study</td>
+            </tr>
+            
+            <tr class="break-row">
+              <td>12:15 PM – 1:00 PM</td>
+              <td>—</td>
+              <td>Lunch Break</td>
+              <td>45m</td>
+              <td>Break</td>
+            </tr>
+            
+            <tr class="">
+              <td>1:00 PM – 3:00 PM</td>
+              <td>M3.3</td>
+              <td>Tabletop Exercise: Incident Defense &amp; Audit Simulation</td>
+              <td>2h</td>
+              <td>Lab</td>
+            </tr>
+            
+            <tr class="">
+              <td>3:00 PM – 4:00 PM</td>
+              <td>M3.4</td>
+              <td>Course Review, Knowledge Evaluation &amp; Action Planning</td>
+              <td>1h</td>
+              <td>Assessment</td>
+            </tr>
+            
+          </tbody>
+        </table>
+
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M3.1</span>Certification Audit Preparation (Stage 1 &amp; Stage 2)
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Lecture</span>
+              <span class="badge badge-time">90 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Prepare the organization for external certification body audits and document mandatory evidence.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              Audit Preparation &amp; Evidence Gathering
+              
+              <ul class="subtopics-list">
+                
+                <li>Stage 1 Readiness Audit: Documentation review and gap verification</li>
+                
+                <li>Stage 2 Certification Audit: On-site testing and evidence collection</li>
+                
+                <li>Managing auditor findings, CARs (Corrective Action Requests), and observations</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M3.2</span>Incident Handling &amp; Business Continuity Alignment
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Case Study</span>
+              <span class="badge badge-time">90 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Align ISO 27001 Annex A controls with incident response, business continuity management, and disaster recovery.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              Resilience &amp; Response Integration
+              
+              <ul class="subtopics-list">
+                
+                <li>Annex A 5.24 - 5.28: Information security incident management</li>
+                
+                <li>Annex A 5.29 - 5.30: ICT readiness for business continuity</li>
+                
+                <li>Integrating ISMS response plans with enterprise crisis management</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M3.3</span>Tabletop Exercise: Incident Defense &amp; Audit Simulation
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Lab</span>
+              <span class="badge badge-time">120 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Engage in a structured tabletop simulation featuring an active security incident, compliance breakdown, and mock auditor interview.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              Simulated Cyber Security Incident &amp; External Audit
+              
+              <ul class="subtopics-list">
+                
+                <li>Scenario Injection: Data breach and insider threat discovery</li>
+                
+                <li>Invoking the ISMS incident response and Annex A control evaluations</li>
+                
+                <li>Defending control implementation during a mock external auditor defense panel</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">M3.4</span>Course Review, Knowledge Evaluation &amp; Action Planning
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">Assessment</span>
+              <span class="badge badge-time">60 min</span>
+            </div>
+          </div>
+          
+          <p class="module-summary">Complete final comprehension check, review key learning points, and build personalized ISMS rollout roadmaps.</p>
+          
+          <ul class="topics-list">
+            
+            <li>
+              Final Assessment &amp; Implementation Roadmap
+              
+              <ul class="subtopics-list">
+                
+                <li>Final comprehension knowledge check</li>
+                
+                <li>Q&amp;A and open challenge discussion</li>
+                
+                <li>Personalized 90-day ISMS implementation action planning</li>
+                
+              </ul>
+              
+            </li>
+            
+          </ul>
+        </article>
+        
+      </div>
+      
+    </section>
+
+    
+    <section class="section">
+      <h2 class="section-title">Assessment &amp; Certification</h2>
+      <div class="summary-box">
+        <p style="margin: 0;">Participants will be evaluated through active engagement in workshop activities, successful completion of the Day 3 Tabletop Exercise, and a 30-minute end-of-course multiple-choice knowledge check. Certificates of Lead Implementer Completion will be awarded to attendees achieving 75% or higher on the final assessment and full participation in the practical simulation.</p>
+      </div>
+    </section>
+    
+
+    
+    <section class="section">
+      <h2 class="section-title">Trainer Facilitation Notes</h2>
+      <ul class="objectives-list">
+        
+        <li>Ensure participants bring sample organizational risk criteria or policies to facilitate realistic workshop exercises on Day 1.</li>
+        
+        <li>Emphasize changes in the 2022 revision versus the 2013 standard, specifically highlighting the consolidation of Annex A into 4 control themes.</li>
+        
+        <li>Prepare injection scenarios for the Day 3 Tabletop Exercise tailored to IT Security Managers and Compliance Leads (e.g., cloud storage breach, unpatched critical vulnerability, missing vendor risk assessment).</li>
+        
+      </ul>
+    </section>
+    
+
+    <footer class="footer-note">
+      Generated automatically from training requirements on 2026-12-05 05:06 UTC
+    </footer>
+  </main>
+</body>
+</html>

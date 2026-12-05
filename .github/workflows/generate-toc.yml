@@ -68,7 +68,7 @@ jobs:
 
       - name: Generate TOC (HTML & PDF)
         env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY || secrets.OPENROUTER_API_KEY || secrets.GROQ_API_KEY || secrets.OPENAI_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://openrouter.ai/api/v1' }}
           LLM_MODEL: ${{ vars.LLM_MODEL || 'meta-llama/llama-3.3-70b-instruct:free' }}
           REQ_FILE: ${{ inputs.requirements_file }}

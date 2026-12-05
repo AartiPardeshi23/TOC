@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import httpx
+import pytest
+
+from src.ai.llm_client import LLMClient, LLMClientError
 from src.ai.response_parser import parse_toc_response
+from src.config import AppConfig, _normalize_api_key
 from src.main import run_pipeline
 from src.processing.requirement_parser import parse_requirements_text
 from src.processing.schedule_generator import build_course_schedule
@@ -101,3 +106,32 @@ def test_end_to_end_mock_pipeline_generates_html_and_pdf(tmp_path: Path) -> None
     assert "OWASP SAMM" in html_text
     assert "2026-12-10" in html_text
     assert pdf_path.read_bytes().startswith(b"%PDF")
+
+
+def test_normalize_api_key_strips_quotes_and_bearer_prefix() -> None:
+    assert _normalize_api_key('  "sk-or-v1-abc123"  ') == "sk-or-v1-abc123"
+    assert _normalize_api_key("'Bearer sk-or-v1-abc123'") == "sk-or-v1-abc123"
+    assert _normalize_api_key("Bearer sk-or-v1-abc123") == "sk-or-v1-abc123"
+    assert _normalize_api_key('""') == ""
+    assert _normalize_api_key("Bearer   ") == ""
+
+
+def test_llm_client_401_includes_actionable_guidance(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_handler(request: httpx.Request) -> httpx.Response:
+        assert request.headers["Authorization"] == "Bearer sk-or-v1-test"
+        return httpx.Response(401, json={"error": {"message": "Missing Authentication header", "code": 401}})
+
+    transport = httpx.MockTransport(fake_handler)
+    real_client = httpx.Client
+
+    def mock_client(*args, **kwargs) -> httpx.Client:
+        kwargs["transport"] = transport
+        return real_client(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "Client", mock_client)
+    monkeypatch.setenv("LLM_API_KEY", '"Bearer sk-or-v1-test"')
+
+    config = AppConfig.from_env()
+    client = LLMClient(config)
+    with pytest.raises(LLMClientError, match="no quotes or 'Bearer ' prefix"):
+        client.generate_toc("sys", "user")

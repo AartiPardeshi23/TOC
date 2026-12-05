@@ -87,6 +87,13 @@ class LLMClient:
                         time.sleep(min(delay, 20.0))
                         continue
 
+                    if response.status_code == 401:
+                        raise LLMClientError(
+                            f"Gateway HTTP 401: {response.text[:400]}. "
+                            "Check that your LLM_API_KEY secret/env var is a valid raw API key "
+                            "(no quotes or 'Bearer ' prefix) matching LLM_BASE_URL, or use --mock / dry_run_mock=true."
+                        )
+
                     if response.status_code >= 400:
                         raise LLMClientError(
                             f"Gateway HTTP {response.status_code}: {response.text[:400]}"

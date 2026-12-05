@@ -11,10 +11,24 @@ from dotenv import load_dotenv
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
+def _normalize_api_key(raw_value: str) -> str:
+    """Strip whitespace, surrounding quotes, and any redundant Bearer prefix."""
+    cleaned = raw_value.strip()
+    if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ('"', "'"):
+        cleaned = cleaned[1:-1].strip()
+    if cleaned.lower() == "bearer":
+        return ""
+    if cleaned.lower().startswith("bearer "):
+        cleaned = cleaned[7:].strip()
+        if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ('"', "'"):
+            cleaned = cleaned[1:-1].strip()
+    return cleaned
+
+
 def _resolve_api_key() -> str:
     """Return the first configured LLM API key from supported env vars."""
     for env_name in ("LLM_API_KEY", "OPENROUTER_API_KEY", "GROQ_API_KEY", "OPENAI_API_KEY"):
-        val = os.getenv(env_name, "").strip()
+        val = _normalize_api_key(os.getenv(env_name, ""))
         if val:
             return val
     return ""

@@ -1,0 +1,4 @@
+# Keep output directory tracked in git
+*
+!.gitignore
+!README.md

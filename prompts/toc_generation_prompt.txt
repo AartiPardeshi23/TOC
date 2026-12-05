@@ -1,0 +1,23 @@
+Generate a complete Training Table of Contents (TOC) JSON document based on the following trainer requirements.
+
+PARSED TRAINING DETAILS:
+- Requested Title / Topic: {title}
+- Duration: {duration}
+- Date(s): {date}
+- Target Audience (For Whom): {for_whom}
+- Applicable Standard / Framework: {standard}
+- Skill Level: {level}
+- Delivery Mode: {delivery_mode}
+- Prerequisites: {prerequisites}
+- Additional Details / Requirements:
+{additional_details}
+
+EXTRA WORKFLOW INSTRUCTIONS:
+{custom_instructions}
+
+RAW REQUIREMENT FILE CONTENT (use this to capture any nuances not listed above):
+---
+{raw_text}
+---
+
+Remember: Respond with ONLY valid JSON matching the schema from the system prompt.

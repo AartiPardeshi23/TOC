@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ toc.course_title }} — Training Table of Contents</title>
+  <style>
+{{ inline_css }}
+  </style>
+</head>
+<body>
+  <main class="document-shell">
+    <header class="hero">
+      <span class="hero-badge">Training Table of Contents</span>
+      <h1>{{ toc.course_title }}</h1>
+      {% if toc.subtitle %}
+      <p class="subtitle">{{ toc.subtitle }}</p>
+      {% endif %}
+    </header>
+
+    <section class="meta-grid" aria-label="Training Metadata">
+      <div class="meta-row">
+        <div class="meta-card">
+          <span class="meta-label">Duration</span>
+          <span class="meta-value">{{ toc.metadata.duration }}</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Training Date(s)</span>
+          <span class="meta-value">{{ toc.metadata.date }}</span>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-card">
+          <span class="meta-label">Target Audience (For Whom)</span>
+          <span class="meta-value">{{ toc.metadata.target_audience }}</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Standard / Framework</span>
+          <span class="meta-value">{{ toc.metadata.standard }}</span>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-card">
+          <span class="meta-label">Skill Level &amp; Delivery Mode</span>
+          <span class="meta-value">{{ toc.metadata.level }} &bull; {{ toc.metadata.delivery_mode }}</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Prerequisites</span>
+          <span class="meta-value">{{ toc.metadata.prerequisites }}</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <span><strong>Total Days:</strong> {{ schedule.total_days }}</span>
+      <span><strong>Total Modules:</strong> {{ schedule.total_modules }}</span>
+      <span><strong>Instructional Time:</strong> {{ schedule.total_instruction_formatted }}</span>
+    </div>
+
+    <section class="section">
+      <h2 class="section-title">Executive Summary</h2>
+      <div class="summary-box">
+        <p style="margin: 0;">{{ toc.executive_summary }}</p>
+      </div>
+    </section>
+
+    {% if toc.learning_objectives %}
+    <section class="section">
+      <h2 class="section-title">Learning Objectives</h2>
+      <ul class="objectives-list">
+        {% for obj in toc.learning_objectives %}
+        <li>{{ obj }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="section">
+      <h2 class="section-title">Detailed Table of Contents &amp; Schedule</h2>
+
+      {% for day_sched in schedule.days %}
+      {% set day = day_sched.day %}
+      <div class="day-block">
+        <div class="day-header">
+          <h3>Day {{ day.day_number }}: {{ day.day_title }}</h3>
+          <span class="day-meta">
+            {% if day_sched.resolved_date %}{{ day_sched.resolved_date }} &bull; {% endif %}
+            {{ day_sched.instruction_formatted }} ({{ day.modules | length }} modules)
+          </span>
+        </div>
+
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th style="width: 19%;">Time</th>
+              <th style="width: 12%;">Code</th>
+              <th style="width: 47%;">Session</th>
+              <th style="width: 12%;">Duration</th>
+              <th style="width: 10%;">Format</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for slot in day_sched.slots %}
+            <tr class="{% if slot.is_break %}break-row{% endif %}">
+              <td>{{ slot.start_time }} – {{ slot.end_time }}</td>
+              <td>{{ slot.code or "—" }}</td>
+              <td>{{ slot.title }}</td>
+              <td>{{ slot.duration_formatted }}</td>
+              <td>{{ slot.delivery_format }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        {% for module in day.modules %}
+        <article class="module-card">
+          <div class="module-top">
+            <h4 class="module-title">
+              <span class="module-code">{{ module.module_code }}</span>{{ module.title }}
+            </h4>
+            <div class="module-badges">
+              <span class="badge badge-format">{{ module.delivery_format }}</span>
+              <span class="badge badge-time">{{ module.duration_minutes }} min</span>
+            </div>
+          </div>
+          {% if module.summary %}
+          <p class="module-summary">{{ module.summary }}</p>
+          {% endif %}
+          <ul class="topics-list">
+            {% for topic in module.topics %}
+            <li>
+              {{ topic.title }}
+              {% if topic.subtopics %}
+              <ul class="subtopics-list">
+                {% for sub in topic.subtopics %}
+                <li>{{ sub }}</li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </article>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </section>
+
+    {% if toc.assessment_and_certification %}
+    <section class="section">
+      <h2 class="section-title">Assessment &amp; Certification</h2>
+      <div class="summary-box">
+        <p style="margin: 0;">{{ toc.assessment_and_certification }}</p>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if toc.trainer_notes %}
+    <section class="section">
+      <h2 class="section-title">Trainer Facilitation Notes</h2>
+      <ul class="objectives-list">
+        {% for note in toc.trainer_notes %}
+        <li>{{ note }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <footer class="footer-note">
+      Generated automatically from training requirements on {{ generated_at }}
+    </footer>
+  </main>
+</body>
+</html>

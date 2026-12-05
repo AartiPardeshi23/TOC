@@ -1,0 +1,103 @@
+"""Unit and end-to-end tests for the AI Training TOC Generator."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from src.ai.response_parser import parse_toc_response
+from src.main import run_pipeline
+from src.processing.requirement_parser import parse_requirements_text
+from src.processing.schedule_generator import build_course_schedule
+from src.processing.toc_validator import validate_and_normalize_toc
+
+
+def test_parse_requirements_text_extracts_fields_and_notes() -> None:
+    raw = """
+    Title: Cloud Security Fundamentals
+    Duration: 2 Days (6 hours/day)
+    Date: 2026-12-20 to 2026-12-21
+    For Whom: Cloud Engineers and DevSecOps Teams
+    Standard: NIST CSF 2.0
+    Other Details:
+    - Include IAM lab
+    - Cover container hardening
+    """
+    req = parse_requirements_text(raw)
+    assert req.title == "Cloud Security Fundamentals"
+    assert req.duration == "2 Days (6 hours/day)"
+    assert req.date == "2026-12-20 to 2026-12-21"
+    assert req.for_whom == "Cloud Engineers and DevSecOps Teams"
+    assert req.standard == "NIST CSF 2.0"
+    assert "- Include IAM lab" in req.additional_details
+
+
+def test_response_parser_strips_markdown_fences_and_validates() -> None:
+    fenced = """Here is the TOC:
+```json
+{
+  "course_title": "Test Course",
+  "days": [
+    {
+      "day_number": 1,
+      "day_title": "Day One",
+      "modules": [
+        {
+          "module_code": "",
+          "title": "Intro Module",
+          "duration_minutes": 120,
+          "delivery_format": "Lecture",
+          "topics": [
+            {"title": "Topic A", "subtopics": ["Sub 1"]}
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+"""
+    req = parse_requirements_text("Duration: 1 Day\nFor Whom: Engineers\nStandard: ISO 9001")
+    toc = parse_toc_response(fenced)
+    normalized = validate_and_normalize_toc(toc, req)
+
+    assert normalized.metadata.target_audience == "Engineers"
+    assert normalized.metadata.standard == "ISO 9001"
+    assert normalized.days[0].modules[0].module_code == "M1.1"
+
+    schedule = build_course_schedule(normalized)
+    assert schedule.total_days == 1
+    assert schedule.total_modules == 1
+    assert schedule.total_instruction_formatted == "2h"
+
+
+def test_end_to_end_mock_pipeline_generates_html_and_pdf(tmp_path: Path) -> None:
+    req_file = tmp_path / "req.txt"
+    req_file.write_text(
+        "Title: DevSecOps Bootcamp\n"
+        "Duration: 2 Days\n"
+        "Date: 2026-12-10 to 2026-12-11\n"
+        "For Whom: Platform Engineers\n"
+        "Standard: OWASP SAMM\n",
+        encoding="utf-8",
+    )
+    out_dir = tmp_path / "out"
+
+    html_path, pdf_path = run_pipeline(
+        [
+            "--input",
+            str(req_file),
+            "--output-dir",
+            str(out_dir),
+            "--output-name",
+            "devsecops-toc",
+            "--mock",
+        ]
+    )
+
+    assert html_path.exists()
+    assert pdf_path.exists()
+    html_text = html_path.read_text(encoding="utf-8")
+    assert "DevSecOps Bootcamp" in html_text
+    assert "OWASP SAMM" in html_text
+    assert "2026-12-10" in html_text
+    assert pdf_path.read_bytes().startswith(b"%PDF")

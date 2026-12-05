@@ -12,7 +12,19 @@ import httpx
 from src.config import AppConfig
 from src.processing.requirement_parser import TrainingRequirements
 
-RETRYABLE_STATUS_CODES = {408, 429, 500, 502, 503, 504}
+RETRYABLE_STATUS_CODES = {408, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524}
+
+
+def _summarize_error_body(response: httpx.Response) -> str:
+    """Return a concise error body, extracting HTML <title> when a proxy returns an HTML error page."""
+    body = response.text.strip()
+    content_type = response.headers.get("content-type", "").lower()
+    if "text/html" in content_type or body.lower().startswith("<!doctype html") or body.lower().startswith("<html"):
+        title_match = re.search(r"<title>(.*?)</title>", body, re.IGNORECASE | re.DOTALL)
+        if title_match:
+            return re.sub(r"\s+", " ", title_match.group(1)).strip()
+        return "HTML error page returned by upstream proxy"
+    return body[:400]
 
 
 class LLMClientError(RuntimeError):
@@ -144,8 +156,15 @@ class LLMClient:
                         )
 
                     if response.status_code >= 400:
+                        summary = _summarize_error_body(response)
+                        extra = ""
+                        if response.status_code in {502, 503, 504, 520, 521, 522, 523, 524}:
+                            extra = (
+                                f" (upstream gateway outage/timeout after {attempts} attempt(s); "
+                                "retry later, check the gateway server status, or use --mock / dry_run_mock=true)"
+                            )
                         raise LLMClientError(
-                            f"Gateway HTTP {response.status_code} from {endpoint}: {response.text[:400]}",
+                            f"Gateway HTTP {response.status_code} from {endpoint}: {summary}{extra}",
                             status_code=response.status_code,
                         )
 

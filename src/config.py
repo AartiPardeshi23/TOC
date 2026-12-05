@@ -71,7 +71,7 @@ class AppConfig:
             llm_base_url=(_strip_quotes(os.getenv("LLM_BASE_URL", "")) or "https://openrouter.ai/api/v1").rstrip("/"),
             llm_model=_strip_quotes(os.getenv("LLM_MODEL", "")) or "meta-llama/llama-3.3-70b-instruct:free",
             llm_timeout_seconds=float(os.getenv("LLM_TIMEOUT_SECONDS", "90")),
-            llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "3")),
+            llm_max_retries=int(os.getenv("LLM_MAX_RETRIES", "4")),
             llm_temperature=float(os.getenv("LLM_TEMPERATURE", "0.3")),
             llm_max_tokens=int(os.getenv("LLM_MAX_TOKENS", "4096")),
             openrouter_site_url=os.getenv("OPENROUTER_SITE_URL", "").strip(),

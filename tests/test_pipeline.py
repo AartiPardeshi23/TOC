@@ -169,3 +169,34 @@ def test_llm_client_falls_back_to_v1_when_root_returns_html(monkeypatch: pytest.
         "https://apigw.nubeera.com/chat/completions",
         "https://apigw.nubeera.com/v1/chat/completions",
     ]
+
+
+def test_llm_client_502_html_retries_and_summarizes_title(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = 0
+
+    def fake_handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return httpx.Response(
+            502,
+            text="<!DOCTYPE html><html><head><title>nubeera.com | 502: Bad gateway</title></head></html>",
+            headers={"content-type": "text/html"},
+        )
+
+    transport = httpx.MockTransport(fake_handler)
+    real_client = httpx.Client
+
+    def mock_client(*args, **kwargs) -> httpx.Client:
+        kwargs["transport"] = transport
+        return real_client(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "Client", mock_client)
+    monkeypatch.setattr("src.ai.llm_client.time.sleep", lambda _: None)
+    monkeypatch.setenv("LLM_API_KEY", "test-key")
+    monkeypatch.setenv("LLM_BASE_URL", "https://apigw.nubeera.com/v1")
+    monkeypatch.setenv("LLM_MAX_RETRIES", "3")
+
+    config = AppConfig.from_env()
+    with pytest.raises(LLMClientError, match=r"nubeera\.com \| 502: Bad gateway.*after 3 attempt\(s\)"):
+        LLMClient(config).generate_toc("sys", "user")
+    assert calls == 3
